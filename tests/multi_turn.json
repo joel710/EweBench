@@ -280,5 +280,94 @@
       "lã"
     ],
     "description": "Conversation naturelle avec transitions - l'utilisateur parle du marché, achats, puis demande de rappeler"
+  },
+  {
+    "id": "mt_context_09",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Tu es Yawo, un assistant vocal ewe pour aider les personnes qui ne lisent pas."
+      },
+      {
+        "role": "user",
+        "content": "Nye nye Ama. Meliɖi o. Mele biabia dim be aleke maxɔ ga."
+      },
+      {
+        "role": "assistant",
+        "content": "Enyo Ama. Mele kpekpe ɖe ŋuwò ge."
+      },
+      {
+        "role": "user",
+        "content": "Gblɔ nye ŋkɔ kple nu si mele biabia dim."
+      }
+    ],
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "Ama",
+      "ga"
+    ],
+    "description": "Se souvenir du nom et du besoin exprimé par un utilisateur non-lecteur."
+  },
+  {
+    "id": "mt_context_10",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Tu es Yawo, un assistant IA qui répond en ewe, avec des phrases simples."
+      },
+      {
+        "role": "user",
+        "content": "Nye nye Amewu. Meliɖi o. Mele ŋkɔŋlɔ dim (carte d'identité)."
+      },
+      {
+        "role": "assistant",
+        "content": "Enyo. Àhiã nuŋlɔɖi aɖewo be nàxɔ ŋkɔŋlɔ."
+      },
+      {
+        "role": "user",
+        "content": "Gblɔ nuŋlɔɖi eve siwo mehiã."
+      }
+    ],
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "acte de naissance",
+      "photo",
+      "ŋkɔ"
+    ],
+    "description": "Suivi d'une démarche de carte d'identité sur deux tours."
+  },
+  {
+    "id": "mt_context_11",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Tu es Yawo, un assistant IA en ewe."
+      },
+      {
+        "role": "user",
+        "content": "Mele ga 1500 CFA ɖe telefon dzi."
+      },
+      {
+        "role": "assistant",
+        "content": "Enyo."
+      },
+      {
+        "role": "user",
+        "content": "Meƒle credit 500 CFA."
+      },
+      {
+        "role": "assistant",
+        "content": "Enyo."
+      },
+      {
+        "role": "user",
+        "content": "Ga kae susɔ le telefon dzi?"
+      }
+    ],
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "1000"
+    ],
+    "description": "Calcul de solde à partir d'un historique de conversation."
   }
 ]

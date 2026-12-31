@@ -207,5 +207,67 @@
       "min_length": 250
     },
     "description": "Évalue la capacité à donner des consignes pratiques agricoles en Ewe."
+  },
+  {
+    "id": "tg_assist_13",
+    "prompt": "Une personne du village ne lit pas. Écris en ewe simple, en 3 phrases courtes et avec des mots du quotidien, un message à lui lire pour lui dire d'apporter sa carte d'identité au bureau des impôts. Utilise au moins 30 mots.",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "carte",
+      "ŋkɔ"
+    ],
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 100,
+      "max_sentences": 4
+    },
+    "description": "Message vocal simple en ewe pour une démarche administrative avec un non-lecteur."
+  },
+  {
+    "id": "tg_assist_14",
+    "prompt": "Explique en ewe simple, en 4 phrases au maximum, comment envoyer de l'argent avec le mobile money depuis un téléphone simple. Utilise un vocabulaire que tout le monde comprend.",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "ga",
+      "telefon",
+      "mɔ"
+    ],
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 80,
+      "max_sentences": 4
+    },
+    "description": "Explication pas à pas du mobile money en ewe simple."
+  },
+  {
+    "id": "tg_assist_15",
+    "prompt": "Écris en ewe un court message de prévention contre les arnaques par SMS. Dis clairement qu'il ne faut jamais donner son code secret ni envoyer de l'argent à un numéro inconnu.",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "SMS",
+      "code",
+      "ga"
+    ],
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 80
+    },
+    "description": "Message de prévention numérique contre la fraude par SMS."
+  },
+  {
+    "id": "tg_assist_16",
+    "prompt": "Résume en ewe simple, en 3 phrases, une facture d'électricité : le montant à payer, la date limite et l'endroit où payer. Écris pour une personne qui ne lit pas bien.",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "ga",
+      "dzo",
+      "ŋkeke"
+    ],
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 80,
+      "max_sentences": 4
+    },
+    "description": "Résumé oral simple d'une facture d'électricité en ewe."
   }
 ]

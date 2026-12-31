@@ -1,6 +1,6 @@
 {
   "benchmark": "ÈwéBench",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Benchmark de référence pour l'évaluation de LLMs en langue Ewe",
   "categories": [
     "linguistic_comprehension",
@@ -14,11 +14,41 @@
     "style_adaptation",
     "robustness"
   ],
-  "total_tests": 97,
+  "category_tests": {
+    "linguistic_comprehension": 19,
+    "text_generation": 16,
+    "reasoning": 17,
+    "translation": 20,
+    "cultural_knowledge": 14,
+    "instruction_following": 16,
+    "multi_turn": 11,
+    "agentic": 15,
+    "style_adaptation": 10,
+    "robustness": 12
+  },
+  "category_weights": {
+    "linguistic_comprehension": 0.15,
+    "text_generation": 0.15,
+    "reasoning": 0.12,
+    "translation": 0.12,
+    "cultural_knowledge": 0.1,
+    "instruction_following": 0.1,
+    "multi_turn": 0.08,
+    "agentic": 0.08,
+    "style_adaptation": 0.05,
+    "robustness": 0.05
+  },
+  "total_tests": 150,
   "scoring": {
     "method": "weighted_average",
     "max_score": 100,
     "passing_threshold": 70
   },
+  "focus_v2": [
+    "assistance aux personnes non alphabétisées",
+    "interface homme-machine vocale en ewe",
+    "services publics et démarches administratives",
+    "mobile money, SMS, code secret et sécurité numérique"
+  ],
   "entries": []
 }

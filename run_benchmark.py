@@ -145,8 +145,14 @@ def main():
                        help="Comparer deux fichiers de résultats")
     parser.add_argument("--leaderboard", "-l", action="store_true",
                        help="Afficher le leaderboard")
+    parser.add_argument("--validate", action="store_true",
+                       help="Valider la suite de tests et leaderboard.json")
 
     args = parser.parse_args()
+
+    if args.validate:
+        from validate_tests import main as validate_main
+        sys.exit(validate_main())
 
     if args.leaderboard:
         print_leaderboard()

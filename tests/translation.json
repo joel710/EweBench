@@ -131,5 +131,95 @@
       "alẽ"
     ],
     "description": "EN→Ewe: vocabulaire spécifique (animaux)"
+  },
+  {
+    "id": "tr_fr_ewe_07",
+    "prompt": "Traduis en Ewe : 'Je vais à l'hôpital parce que mon enfant est malade.'",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "dɔyɔƒe",
+      "ɖevi",
+      "dɔ"
+    ],
+    "description": "FR→Ewe : santé et famille."
+  },
+  {
+    "id": "tr_fr_ewe_08",
+    "prompt": "Traduis en Ewe : 'Je n'ai pas d'argent aujourd'hui, je paierai demain.'",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "ga",
+      "etsɔ",
+      "o"
+    ],
+    "description": "FR→Ewe : parler d'argent et de délai."
+  },
+  {
+    "id": "tr_fr_ewe_09",
+    "prompt": "Traduis en Ewe : 'Montrez-moi votre carte d'identité, s'il vous plaît.'",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "carte",
+      "ŋkɔ",
+      "meɖe kuku"
+    ],
+    "description": "FR→Ewe : demande administrative polie."
+  },
+  {
+    "id": "tr_fr_ewe_10",
+    "prompt": "Traduis en Ewe : 'Le téléphone ne marche pas, je ne peux pas appeler.'",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "telefon",
+      "dɔ",
+      "ŋu"
+    ],
+    "description": "FR→Ewe : problème de téléphone."
+  },
+  {
+    "id": "tr_fr_ewe_11",
+    "prompt": "Traduis en Ewe : 'Passez ce message à votre famille : l'eau potable est coupée demain matin.'",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "tsi",
+      "ƒome",
+      "ŋdi",
+      "etsɔ"
+    ],
+    "description": "FR→Ewe : message d'information d'intérêt général."
+  },
+  {
+    "id": "tr_ewe_fr_04",
+    "prompt": "Gɔmesɔ ɖe Frances me: 'Mele dɔyɔƒe yi ge.'",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "hôpital",
+      "aller",
+      "vais"
+    ],
+    "description": "Ewe→FR : phrase sur la santé."
+  },
+  {
+    "id": "tr_ewe_fr_05",
+    "prompt": "Gɔmesɔ ɖe Frances me: 'Ŋkeke etɔ̃ siwo va yi la, tsi medzina o.'",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "trois",
+      "jours",
+      "plu"
+    ],
+    "description": "Ewe→FR : durée et météo."
+  },
+  {
+    "id": "tr_en_ewe_04",
+    "prompt": "Translate to Ewe: 'I want to send money to my mother.'",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "di",
+      "ga",
+      "dada",
+      "na"
+    ],
+    "description": "EN→Ewe : mobile money et famille."
   }
 ]

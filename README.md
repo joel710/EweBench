@@ -7,9 +7,9 @@
 *Le benchmark de référence pour l'évaluation de LLMs en langue Ewe*
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-orange.svg)](LICENSE)
-[![Tests: 107](https://img.shields.io/badge/Tests-107-blue.svg)](#categories)
+[![Tests: 150](https://img.shields.io/badge/Tests-150-blue.svg)](#categories)
 [![Categories: 10](https://img.shields.io/badge/Categories-10-green.svg)](#categories)
-[![Version: 1.0](https://img.shields.io/badge/Version-1.0-purple.svg)](CHANGELOG.md)
+[![Version: 2.0](https://img.shields.io/badge/Version-2.0-purple.svg)](CHANGELOG.md)
 
 [English](#english) • [Français](#français) • [Documentation](docs/) • [Leaderboard](#leaderboard)
 
@@ -37,12 +37,20 @@ Unlike generic multilingual benchmarks that treat African languages as afterthou
 | Feature | Description |
 |---------|-------------|
 | **10 categories** | From linguistic comprehension to agentic capabilities |
-| **107 tests** | Manually crafted, culturally grounded |
+| **150 tests** | Manually crafted, culturally grounded, plus digital assistance scenarios |
 | **Weighted scoring** | ÈwéScore   single metric, weighted by category importance |
 | **Any model** | Works with any OpenAI-compatible API (local or cloud) |
 | **CLI & API** | Run from terminal or integrate into CI/CD |
 | **Leaderboard** | Track and compare model progress |
 | **Presets** | One-command evaluation for DeepSeek, Gemini, local models |
+
+### New in v2.0
+
+- **150 tests** instead of 107, with the same category weights for comparable scores.
+- **Digital assistance and inclusion**: 43 new tests cover help for non-literate people, voice interfaces, public services, administrative procedures, mobile money, SMS scams, PIN codes and utility bills.
+- **Stronger scoring engine**: ewe-aware normalization (diacritics and ASCII fallback), partial credit on exact match, robust multiple choice, full format checks, weighted composite score, tool call detection and response error handling.
+- **Validation tools**: `validate_tests.py`, `test_scoring.py` and `python run_benchmark.py --validate`.
+- **Fixed leaderboard.json**: 150 tests, per-category counts and weights.
 
 ### Quick Start
 
@@ -72,17 +80,17 @@ python run_benchmark.py --leaderboard
 
 | # | Category | Tests | Weight | Description |
 |---|----------|-------|--------|-------------|
-| 1 | Linguistic Comprehension | 15 | 15% | Grammar, vocabulary, tonality, morphology |
-| 2 | Text Generation | 12 | 15% | Fluency, coherence, natural Ewe output |
-| 3 | Reasoning | 12 | 12% | Logical reasoning expressed in Ewe |
-| 4 | Translation | 12 | 12% | Bidirectional FR↔Ewe, EN↔Ewe |
-| 5 | Cultural Knowledge | 10 | 10% | Proverbs, traditions, Ewe/Togolese history |
-| 6 | Instruction Following | 10 | 10% | Complex instruction compliance |
-| 7 | Multi-turn | 8 | 8% | Context coherence across turns |
-| 8 | Agentic | 10 | 8% | Function calling, tool use |
-| 9 | Style Adaptation | 8 | 5% | Register switching (formal/informal) |
-| 10 | Robustness | 10 | 5% | Consistency under adversarial inputs |
-| | **Total** | **107** | **100%** | |
+| 1 | Linguistic Comprehension | 19 | 15% | Grammar, vocabulary, tonality, morphology |
+| 2 | Text Generation | 16 | 15% | Fluency, coherence, natural Ewe output, voice messages |
+| 3 | Reasoning | 17 | 12% | Logical reasoning expressed in Ewe, digital problem solving |
+| 4 | Translation | 20 | 12% | Bidirectional FR↔Ewe, EN↔Ewe, administrative phrases |
+| 5 | Cultural Knowledge | 14 | 10% | Proverbs, traditions, Ewe/Togolese history, public services |
+| 6 | Instruction Following | 16 | 10% | Complex instruction compliance, voice interface constraints |
+| 7 | Multi-turn | 11 | 8% | Context coherence across turns, assistance dialogues |
+| 8 | Agentic | 15 | 8% | Function calling, tool use, public service actions |
+| 9 | Style Adaptation | 10 | 5% | Register switching (formal/informal), simplified speech |
+| 10 | Robustness | 12 | 5% | Consistency under adversarial inputs, noisy oral input |
+| | **Total** | **150** | **100%** | |
 
 ### Scoring   ÈwéScore
 
@@ -138,6 +146,14 @@ POST /v1/chat/completions
 
 ## Français
 
+### Nouveautés de la v2.0
+
+- **150 tests** au lieu de 107, avec les mêmes poids par catégorie pour garder des scores comparables.
+- **Assistance numérique et inclusion** : 43 nouveaux tests couvrent l'aide aux personnes non alphabétisées, l'interface vocale, les services publics, les démarches administratives, le mobile money, les arnaques par SMS, les codes secrets et les factures.
+- **Moteur de scoring renforcé** : normalisation adaptée à l'ewe, crédit partiel, QCM robuste, contrôles de format complets, score composite pondéré, détection des appels d'outils et gestion des erreurs.
+- **Outils de validation** : `validate_tests.py`, `test_scoring.py` et `python run_benchmark.py --validate`.
+- **leaderboard.json corrigé** : 150 tests, compteurs par catégorie et poids.
+
 ### Qu'est-ce qu'ÈwéBench ?
 
 ÈwéBench est le **premier benchmark standardisé** pour évaluer les grands modèles de langage (LLMs) sur la **langue Ewe** (ɛʋɛgbɛ)   une langue Kwa parlée par ~7 millions de personnes au Togo et au Ghana.
@@ -186,17 +202,17 @@ python run_benchmark.py --leaderboard
 
 | # | Catégorie | Tests | Poids | Description |
 |---|-----------|-------|-------|-------------|
-| 1 | Compréhension Linguistique | 15 | 15% | Grammaire, vocabulaire, tons, morphologie |
-| 2 | Génération de Texte | 12 | 15% | Fluence, cohérence, naturel du texte Ewe |
-| 3 | Raisonnement | 12 | 12% | Raisonnement logique exprimé en Ewe |
-| 4 | Traduction | 12 | 12% | Bidirectionnelle FR↔Ewe, EN↔Ewe |
-| 5 | Connaissance Culturelle | 10 | 10% | Proverbes, traditions, histoire Ewe/togolaise |
-| 6 | Suivi d'Instructions | 10 | 10% | Respect d'instructions complexes |
-| 7 | Multi-tour | 8 | 8% | Cohérence contextuelle sur plusieurs échanges |
-| 8 | Agentique | 10 | 8% | Function calling, utilisation d'outils |
-| 9 | Adaptation Stylistique | 8 | 5% | Registres formel/informel, technique/simple |
-| 10 | Robustesse | 10 | 5% | Cohérence face aux entrées adverses |
-| | **Total** | **107** | **100%** | |
+| 1 | Compréhension Linguistique | 19 | 15% | Grammaire, vocabulaire, tons, morphologie |
+| 2 | Génération de Texte | 16 | 15% | Fluence, cohérence, naturel du texte Ewe, messages vocaux |
+| 3 | Raisonnement | 17 | 12% | Raisonnement logique exprimé en Ewe, problèmes numériques |
+| 4 | Traduction | 20 | 12% | Bidirectionnelle FR↔Ewe, EN↔Ewe, phrases administratives |
+| 5 | Connaissance Culturelle | 14 | 10% | Proverbes, traditions, histoire Ewe/togolaise, services publics |
+| 6 | Suivi d'Instructions | 16 | 10% | Respect d'instructions complexes, interface vocale |
+| 7 | Multi-tour | 11 | 8% | Cohérence contextuelle sur plusieurs échanges, assistance |
+| 8 | Agentique | 15 | 8% | Function calling, utilisation d'outils, actions de service public |
+| 9 | Adaptation Stylistique | 10 | 5% | Registres formel/informel, parole simplifiée |
+| 10 | Robustesse | 12 | 5% | Cohérence face aux entrées adverses, oral bruité |
+| | **Total** | **150** | **100%** | |
 
 ### Scoring   ÈwéScore
 
@@ -231,17 +247,20 @@ EweBench/
 ├── ewe_bench.py           # Core benchmark engine
 ├── run_benchmark.py       # CLI runner with presets
 ├── leaderboard.json       # Public leaderboard data
-├── tests/                 # Test suites (107 tests)
-│   ├── linguistic_comprehension.json (15)
-│   ├── text_generation.json (12)
-│   ├── reasoning.json (12)
-│   ├── translation.json (12)
-│   ├── cultural_knowledge.json (10)
-│   ├── instruction_following.json (10)
-│   ├── multi_turn.json (8)
-│   ├── agentic.json (10)
-│   ├── style_adaptation.json (8)
-│   └── robustness.json (10)
+├── validate_tests.py      # Test suite validation
+├── test_scoring.py        # Unit tests for the scoring engine
+├── CHANGELOG.md           # Version history
+├── tests/                 # Test suites (150 tests)
+│   ├── linguistic_comprehension.json (19)
+│   ├── text_generation.json (16)
+│   ├── reasoning.json (17)
+│   ├── translation.json (20)
+│   ├── cultural_knowledge.json (14)
+│   ├── instruction_following.json (16)
+│   ├── multi_turn.json (11)
+│   ├── agentic.json (15)
+│   ├── style_adaptation.json (10)
+│   └── robustness.json (12)
 ├── results/               # Benchmark results (gitignored)
 ├── docs/
 │   ├── METHODOLOGY.md     # Scoring methodology details

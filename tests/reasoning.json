@@ -106,5 +106,43 @@
       "nyɔnu"
     ],
     "description": "Deduction: Kofi and Ama, one man one woman. If Kofi is not a woman, then Ama is a woman."
+  },
+  {
+    "id": "rs_digital_13",
+    "prompt": "Un homme reçoit ce SMS : 'Vous avez gagné 1 000 000 F, envoyez votre code PIN pour recevoir l'argent.' Que doit-il faire ? A) Envoyer son code PIN B) Ne pas envoyer le code et signaler le message C) Appeler le numéro indiqué dans le SMS D) Envoyer sa carte bancaire",
+    "eval_method": "multiple_choice",
+    "expected": "B",
+    "description": "Reconnaître une arnaque numérique et choisir la bonne conduite."
+  },
+  {
+    "id": "rs_digital_14",
+    "prompt": "Une cliente veut payer 2 500 CFA. Elle n'a que deux billets de 1 000 CFA et des pièces de 100 CFA. Combien de pièces de 100 CFA doit-elle ajouter ? Réponds en ewe.",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "500",
+      "5"
+    ],
+    "description": "Calcul simple à partir d'un paiement réel au marché."
+  },
+  {
+    "id": "rs_digital_15",
+    "prompt": "Maman a 3 enfants. Elle donne 100 CFA à chacun et il lui reste 50 CFA. Combien avait-elle au départ ? Réponds en ewe.",
+    "eval_method": "exact_match",
+    "expected": "350",
+    "description": "Addition inverse dans une situation de la vie quotidienne."
+  },
+  {
+    "id": "rs_digital_16",
+    "prompt": "Ama arrive avant Kofi. Kofi arrive avant Yao. Ameka ɖo gbãtɔ? Ŋlɔ ŋkɔ ɖeka ko.",
+    "eval_method": "exact_match",
+    "expected": "Ama",
+    "description": "Déduction d'ordre (transitivité) en ewe simple."
+  },
+  {
+    "id": "rs_digital_17",
+    "prompt": "Un paysan a 4 sacs de maïs. Il vend 1 sac, puis en reçoit 2. Combien de sacs a-t-il maintenant ? Réponds en ewe.",
+    "eval_method": "exact_match",
+    "expected": "5",
+    "description": "Calcul à étapes dans une situation agricole."
   }
 ]

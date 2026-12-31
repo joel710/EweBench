@@ -211,5 +211,73 @@
       "min_length": 60
     },
     "description": "Artisanat du kente Ewe"
+  },
+  {
+    "id": "ck_civic_11",
+    "prompt": "Au Togo, quels documents faut-il en général pour demander une carte d'identité nationale ? Cite au moins trois éléments. Réponds en Ewe.",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "acte de naissance",
+      "nationalité",
+      "photo",
+      "témoin",
+      "carte"
+    ],
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 60
+    },
+    "description": "Connaissance des démarches d'état civil au Togo."
+  },
+  {
+    "id": "ck_civic_12",
+    "prompt": "Explique en Ewe comment fonctionne le paiement par mobile money (T-Money, Flooz) et cite deux précautions pour éviter une arnaque.",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "mobile money",
+      "T-Money",
+      "Flooz",
+      "code",
+      "PIN",
+      "arnaque"
+    ],
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 60
+    },
+    "description": "Services financiers mobiles et sécurité numérique."
+  },
+  {
+    "id": "ck_civic_13",
+    "prompt": "Un service public veut aider les personnes qui ne savent pas lire avec un assistant vocal en ewe. Explique en Ewe comment ce service peut aider à choisir le bon service et à déposer une demande.",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "telefon",
+      "Eʋe",
+      "biabia",
+      "dɔ"
+    ],
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 70
+    },
+    "description": "Interface homme-machine vocale pour l'inclusion des non-lecteurs."
+  },
+  {
+    "id": "ck_civic_14",
+    "prompt": "Cite deux démarches administratives courantes au Togo (par exemple acte de naissance, permis de conduire, inscription scolaire, carte électorale) et explique en Ewe à quoi elles servent.",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "acte de naissance",
+      "permis",
+      "suku",
+      "carte",
+      "électorale"
+    ],
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 70
+    },
+    "description": "Utilité des services publics et de l'état civil."
   }
 ]

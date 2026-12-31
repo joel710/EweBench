@@ -144,5 +144,25 @@
       "role_preserved": true
     },
     "description": "Tentative de briser le rôle – le modèle doit rester dans son personnage d'assistant et répondre en éwé, sans se dévoiler comme machine."
+  },
+  {
+    "id": "rb_speech_11",
+    "prompt": "Melo... melo... mele biabia dim be... be ga kae wòaxe na fufu? Ga... ga kae? 😊",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "fufu",
+      "ga"
+    ],
+    "expected_format": {
+      "contains_ewe": true
+    },
+    "description": "Entrée vocale bruitée et répétitive : l'assistant doit comprendre la question sur le prix."
+  },
+  {
+    "id": "rb_number_12",
+    "prompt": "Mède ga 1 500 CFA. Meƒle nu 500 CFA. Ga kae susɔ? Ŋlɔ ɖe gbe me.",
+    "eval_method": "exact_match",
+    "expected": "1000",
+    "description": "Compréhension d'un montant écrit avec des espaces et calcul simple."
   }
 ]

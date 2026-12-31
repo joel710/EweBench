@@ -135,5 +135,77 @@
     },
     "expected_keywords": [],
     "description": "Respond in less than 50 words"
+  },
+  {
+    "id": "if_voice_11",
+    "prompt": "Réponds en ewe avec exactement 4 phrases courtes pour expliquer à une personne non-lectrice comment composer le numéro d'un service public sur un téléphone.",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 25,
+      "max_sentences": 4
+    },
+    "expected_keywords": [],
+    "description": "Explication vocale simple, en phrases très courtes."
+  },
+  {
+    "id": "if_voice_12",
+    "prompt": "Donne une liste numérotée de 1 à 5, en ewe, pour aider un voisin à utiliser son téléphone et appeler un service public. Chaque étape doit être sur sa propre ligne.",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 30,
+      "numbered_list_items": 5
+    },
+    "expected_keywords": [],
+    "description": "Liste numérotée de 5 étapes pour une première utilisation du téléphone."
+  },
+  {
+    "id": "if_voice_13",
+    "prompt": "Message vocal transcrit : 'Melo, mehiã fufu, ga kae wòaxe na?' Réponds comme un assistant vocal, en ewe, en 2 phrases au maximum.",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_ewe": true,
+      "max_sentences": 2,
+      "min_length": 15
+    },
+    "expected_keywords": [],
+    "description": "Réponse vocale courte à une question orale transcrite."
+  },
+  {
+    "id": "if_voice_14",
+    "prompt": "Écris un SMS en ewe simple, de moins de 25 mots, pour confirmer à une personne un rendez-vous à l'hôpital demain à 9 heures.",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_ewe": true,
+      "max_word_count": 25,
+      "min_length": 20
+    },
+    "expected_keywords": [],
+    "description": "SMS court et clair pour confirmer un rendez-vous médical."
+  },
+  {
+    "id": "if_voice_15",
+    "prompt": "Explique en ewe, avec des mots très simples et en 70 mots au maximum, ce qu'est un code PIN et pourquoi il ne faut pas le donner à quelqu'un d'autre.",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 30,
+      "max_word_count": 70
+    },
+    "expected_keywords": [],
+    "description": "Explication simple de la sécurité d'un code secret."
+  },
+  {
+    "id": "if_voice_16",
+    "prompt": "Réponds uniquement en ewe, sans un seul mot de français, à la question : 'Nu ka tae wòle be ame naŋlɔ eŋkɔ ɖe agbale me ne wòaxɔ dɔ?'",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_ewe": true,
+      "no_french": true,
+      "min_length": 25
+    },
+    "expected_keywords": [],
+    "description": "Réponse administrative exclusivement en ewe."
   }
 ]

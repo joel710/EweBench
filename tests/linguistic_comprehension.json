@@ -122,5 +122,39 @@
       "o"
     ],
     "description": "Identify the negative particles 'me' and 'o' that form negation in a standard Ewe sentence."
+  },
+  {
+    "id": "lc_grammar_16",
+    "prompt": "Le afia ɖa: 'Ama ɖu akɔɖu.' Kae nye nudzɔdzɔe le afia ma me?",
+    "eval_method": "exact_match",
+    "expected": "akɔɖu",
+    "description": "Repérer le complément d'objet dans une phrase simple en ewe."
+  },
+  {
+    "id": "lc_grammar_17",
+    "prompt": "Le afia ɖa: 'Kofi kple Ama yi asi me.' Amekawo yi asi me?",
+    "eval_method": "exact_match",
+    "expected": "Kofi kple Ama",
+    "description": "Comprendre le sujet coordonné avec kple."
+  },
+  {
+    "id": "lc_grammar_18",
+    "prompt": "Le afia ɖa: 'Mele ga dim.' Nu kae ame la le dim?",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "ga"
+    ],
+    "description": "Comprendre le sens du verbe di (chercher, vouloir) et repérer l'objet ga."
+  },
+  {
+    "id": "lc_grammar_19",
+    "prompt": "Le afia ɖa: 'Nyem vɛ o.' Ðe ame la vɛa?",
+    "eval_method": "keywords",
+    "expected_keywords": [
+      "ao",
+      "menye",
+      "vɛ o"
+    ],
+    "description": "Comprendre la négation me...o et répondre par non en ewe."
   }
 ]

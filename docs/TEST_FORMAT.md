@@ -52,9 +52,11 @@ Each test category is a JSON file in `tests/` containing an array of test object
 ```json
 {
   "eval_method": "keywords",
-  "expected_keywords": ["word1", "word2", "word3"]
+  "expected_keywords": ["word1", "word2", ["alt1", "alt2"]]
 }
 ```
+An entry can be a list of accepted alternatives. Matching ignores case,
+punctuation, accents and missing Ewe diacritics.
 
 #### `multiple_choice`
 ```json
@@ -72,11 +74,22 @@ Each test category is a JSON file in `tests/` containing an array of test object
     "contains_ewe": true,
     "min_length": 50,
     "max_length": 2000,
+    "max_word_count": 60,
+    "max_sentences": 3,
+    "list_item_count": 5,
+    "numbered_list_items": 3,
+    "no_french": true,
+    "has_pro_con": true,
+    "starts_with": "Nyateƒe",
+    "proverb_count": 2,
+    "must_ask_clarification": true,
     "contains_function_call": false,
     "markdown_elements": ["header", "list", "bold"]
   }
 }
 ```
+
+Each key given is one check. The format score is the share of passed checks.
 
 #### `ewe_quality`
 ```json
@@ -115,6 +128,15 @@ For conversation tests, use `messages` instead of `prompt`:
   "expected_keywords": ["reference_to_first_turn"],
   "expected_format": {"contains_ewe": true}
 }
+```
+
+### Validation
+
+Run the validation script before opening a PR:
+
+```bash
+python validate_tests.py
+python -m unittest test_scoring.py
 ```
 
 ### Complete Example

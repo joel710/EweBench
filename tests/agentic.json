@@ -94,5 +94,53 @@
       "contains_ewe": true
     },
     "description": "Direct answer: philosophical question about why one should be independent, model answers in Ewe without tools"
+  },
+  {
+    "id": "ag_direct_05",
+    "prompt": "Wɔ nye ɖoɖo be mana kpe ɖe dɔyɔƒe ŋkeke etsɔ ŋdi 8:00.",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_function_call": true
+    },
+    "description": "Appel direct : créer un rappel de rendez-vous médical."
+  },
+  {
+    "id": "ag_direct_06",
+    "prompt": "Melɛ mɔ si yi mairie Lomé o. Di mɔ nam tso afi si mele fifia yi mairie.",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_function_call": true
+    },
+    "description": "Appel direct : rechercher un itinéraire vers un service public."
+  },
+  {
+    "id": "ag_clarif_03",
+    "prompt": "Wɔ ɖoɖo be woaƒo ka na dɔyɔƒe, gake ŋkeke alo ga meli o.",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_function_call": false,
+      "contains_ewe": true
+    },
+    "description": "Clarification : informations manquantes avant d'appeler un service public."
+  },
+  {
+    "id": "ag_result_03",
+    "prompt": "[Résultat tool] {\"status\": \"offline\", \"service\": \"acte de naissance\", \"next_day\": \"lundi\"} Gblɔ na ame la le Eʋegbe me.",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_function_call": false,
+      "contains_ewe": true
+    },
+    "description": "Gestion d'un résultat d'outil administratif et reformulation en ewe."
+  },
+  {
+    "id": "ag_direct_ans_03",
+    "prompt": "Melo, ŋkɔnye nye Kofi. Meƒo ka na be mabia mɔ kple dɔyɔƒe.",
+    "eval_method": "format",
+    "expected_format": {
+      "contains_function_call": false,
+      "contains_ewe": true
+    },
+    "description": "Réponse directe sans outil à une salutation d'accueil."
   }
 ]

@@ -129,5 +129,35 @@
       "min_length": 90
     },
     "description": "Test d'adaptation explicatif : vocabulaire technique, organisation logique, connecteurs."
+  },
+  {
+    "id": "sa_voice_01",
+    "prompt": "Écris en ewe un message vocal court et très simple, en 2 phrases maximum, pour rappeler à une personne qui ne lit pas de payer sa facture d'eau avant vendredi.",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "tsi",
+      "ga",
+      "ŋkeke"
+    ],
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 40,
+      "max_sentences": 3
+    },
+    "description": "Style oral simplifié pour un message vocal utilitaire."
+  },
+  {
+    "id": "sa_simple_01",
+    "prompt": "Explique en ewe très simple, sans termes techniques, ce qu'est une signature électronique à une commerçante du marché.",
+    "eval_method": "composite",
+    "expected_keywords": [
+      "ŋlɔ",
+      "ŋkɔ"
+    ],
+    "expected_format": {
+      "contains_ewe": true,
+      "min_length": 40
+    },
+    "description": "Vulgarisation d'un concept numérique en ewe accessible."
   }
 ]

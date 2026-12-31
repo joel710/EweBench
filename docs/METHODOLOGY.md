@@ -38,46 +38,61 @@ Where:
 
 Weights sum to **100%**. Categories are ordered by importance: language mastery first, then practical capabilities, then advanced features.
 
-### Test Scoring
+### Test Scoring (v2.0)
 
-Each individual test is scored **0.0 to 1.0** using one of these methods:
+Each individual test is scored **0.0 to 1.0** using one of these methods.
+All comparisons use normalization: lowercase, no punctuation, no accents,
+Ewe letters folded to ASCII (ɖ to d, ɛ to e, ɔ to o, ƒ to f, ɣ to g, ŋ to n, ʋ to v).
 
 #### 1. Exact Match (`exact_match`)
 ```python
-score = 1.0 if normalize(expected) == normalize(response) else 0.0
+score = 1.0 if normalize(response) == normalize(expected)
+        or expected phrase is inside response
+score = min(0.5, token_overlap * 0.5) otherwise
 ```
 Used for factual questions with a single correct answer.
 
 #### 2. Keyword Presence (`keywords`)
 ```python
-score = count(found_keywords) / count(expected_keywords)
+score = found_keyword_groups / total_keyword_groups
 ```
+Each group can be one keyword or a list of accepted alternatives.
 Used for open-ended questions where specific Ewe terms should appear.
 
 #### 3. Multiple Choice (`multiple_choice`)
-```python
-score = 1.0 if correct_letter detected in response else 0.0
-```
-Used for QCM-style tests with A/B/C/D options.
+Detects the letter at the start of the response, as `Réponse : B`, or in
+parentheses. Used for QCM-style tests with A/B/C/D options.
 
 #### 4. Format Compliance (`format`)
 Checks multiple format criteria:
-- `contains_ewe`   Response has Ewe characters (ɖ, ɛ, ɔ, ƒ, ŋ, ɣ)
-- `min_length` / `max_length`   Response length bounds
-- `contains_function_call`   Has `<function_call>` tag
-- `markdown_elements`   Has tables, headers, lists, bold
+- `contains_ewe` : the response contains Ewe characters or common Ewe words
+- `min_length` / `max_length` : response length bounds
+- `max_word_count` : maximum number of words
+- `contains_function_call` : `<function_call>` tag or a tool name with parenthesis
+- `markdown_elements` : tables, headers, lists, bold
+- `list_item_count` / `numbered_list_items` : exact list length
+- `max_sentences` : maximum number of sentences
+- `no_french` : at most one French stopword
+- `has_pro_con` : both sides of an argument are present
+- `starts_with` : imposed opening
+- `proverb_count` : minimum number of quoted proverbs
+- `must_ask_clarification` : the response asks a question
 
 #### 5. Ewe Quality Heuristic (`ewe_quality`)
 Composite heuristic scoring:
-- +0.3 for Ewe special characters presence
-- +0.05 per common Ewe word found (max +0.4)
-- -0.2 if too many French words detected (>5)
-- +0.2 for multi-sentence structure
+- +0.25 for Ewe special characters presence
+- up to +0.35 for density of common Ewe words
+- -0.2 if the response contains too much French
+- +0.15 for multi-sentence structure
 - +0.1 for minimum response length
 
 #### 6. Composite (`composite`)
 ```python
-score = (keywords_score + ewe_quality_score + format_score) / 3
+score = weighted_average(
+    keywords_score  # weight 2 when keywords are defined
+    ewe_quality_score  # weight 1
+    format_score  # weight 1 when a format is defined
+)
 ```
 Used for complex tests requiring multiple evaluation dimensions.
 
@@ -143,4 +158,4 @@ score_catégorie = (somme des scores de tests / nombre de tests) × 100
 3. **No human evaluation** in automated runs   ÈwéScore is an approximation
 4. **Tonal accuracy** cannot be verified in written text (Ewe is tonal but rarely written with tone marks)
 
-These limitations are documented so users interpret scores with appropriate context. We plan to add human evaluation protocols in v2.0.
+These limitations are documented so users interpret scores with appropriate context. Version 2.0 adds validation tools and unit tests for the engine. A human evaluation protocol with ewe native speakers is planned for a future release.
