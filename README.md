@@ -11,7 +11,7 @@
 [![Categories: 10](https://img.shields.io/badge/Categories-10-green.svg)](#categories)
 [![Version: 2.0](https://img.shields.io/badge/Version-2.0-purple.svg)](CHANGELOG.md)
 
-[English](#english) • [Français](#français) • [Documentation](docs/) • [Leaderboard](#leaderboard)
+[English](#english) • [Français](#français) • [Documentation](docs/) • [Version history](VERSIONS.md) • [Leaderboard](#leaderboard)
 
 ---
 
@@ -42,7 +42,7 @@ Unlike generic multilingual benchmarks that treat African languages as afterthou
 | **Any model** | Works with any OpenAI-compatible API (local or cloud) |
 | **CLI & API** | Run from terminal or integrate into CI/CD |
 | **Leaderboard** | Track and compare model progress |
-| **Presets** | One-command evaluation for DeepSeek, Gemini, local models |
+| **Presets** | One-command evaluation for Gemini and local models |
 
 ### New in v2.0
 
@@ -51,6 +51,28 @@ Unlike generic multilingual benchmarks that treat African languages as afterthou
 - **Stronger scoring engine**: ewe-aware normalization (diacritics and ASCII fallback), partial credit on exact match, robust multiple choice, full format checks, weighted composite score, tool call detection and response error handling.
 - **Validation tools**: `validate_tests.py`, `test_scoring.py` and `python run_benchmark.py --validate`.
 - **Fixed leaderboard.json**: 150 tests, per-category counts and weights.
+
+### Version History
+
+Every version has a git tag on GitHub and a revision on Hugging Face.
+See [VERSIONS.md](VERSIONS.md) for the full history and test counts.
+
+| Version | Date | Tests | Git tag | Hugging Face revision |
+|---------|------|-------|---------|-----------------------|
+| 2.0.0 | 2026-12-31 | 150 | `v2.0.0` | `v2.0.0` |
+| 1.0.0 | 2026-06-24 | 107 | `v1.0.0` | `v1.0.0` |
+
+```bash
+# Download a specific version from GitHub
+git clone --branch v1.0.0 https://github.com/joel710/EweBench.git
+```
+
+```python
+# Download a specific version from Hugging Face
+from huggingface_hub import hf_hub_download
+hf_hub_download(repo_id="Strive-ai/EweBench", repo_type="dataset",
+                filename="leaderboard.json", revision="v1.0.0")
+```
 
 ### Quick Start
 
@@ -63,7 +85,7 @@ cd EweBench
 pip install -r requirements.txt
 
 # Run with a preset
-python run_benchmark.py --preset deepseek --verbose
+python run_benchmark.py --preset gemini --verbose
 
 # Run with a custom endpoint
 python run_benchmark.py --endpoint http://localhost:11434/v1/chat/completions \
@@ -136,7 +158,6 @@ POST /v1/chat/completions
 ```
 
 **Tested providers:**
-- DeepSeek API
 - Google Gemini (OpenAI-compatible endpoint)
 - Ollama (local)
 - vLLM (local)
@@ -167,6 +188,28 @@ Contrairement aux benchmarks multilingues génériques qui traitent les langues 
 - Les langues africaines ont besoin d'**outils d'évaluation dédiés** pour mesurer les vrais progrès
 - Les chercheurs et développeurs ont besoin d'un **standard commun** pour comparer les modèles
 
+### Historique des versions
+
+Chaque version a un tag git sur GitHub et une révision sur Hugging Face.
+Voir [VERSIONS.md](VERSIONS.md) pour l'historique complet et les compteurs.
+
+| Version | Date | Tests | Tag Git | Révision Hugging Face |
+|---------|------|-------|---------|-----------------------|
+| 2.0.0 | 2026-12-31 | 150 | `v2.0.0` | `v2.0.0` |
+| 1.0.0 | 2026-06-24 | 107 | `v1.0.0` | `v1.0.0` |
+
+```bash
+# Télécharger une version précise depuis GitHub
+git clone --branch v1.0.0 https://github.com/joel710/EweBench.git
+```
+
+```python
+# Télécharger une version précise depuis Hugging Face
+from huggingface_hub import hf_hub_download
+hf_hub_download(repo_id="Strive-ai/EweBench", repo_type="dataset",
+                filename="leaderboard.json", revision="v1.0.0")
+```
+
 ### Démarrage rapide
 
 ```bash
@@ -182,17 +225,17 @@ cp .env.example .env
 # Ajouter vos clés API dans .env
 
 # Lancer avec un preset
-python run_benchmark.py --preset deepseek --verbose
+python run_benchmark.py --preset gemini --verbose
 
 # Lancer sur un modèle local
 python run_benchmark.py --endpoint http://localhost:11434/v1/chat/completions \
                         --model yawo-v10 --verbose
 
 # Évaluer une seule catégorie
-python run_benchmark.py --preset deepseek --category cultural_knowledge -v
+python run_benchmark.py --preset gemini --category cultural_knowledge -v
 
 # Comparer deux modèles
-python run_benchmark.py --compare results/deepseek.json results/yawo.json
+python run_benchmark.py --compare results/model_a.json results/model_b.json
 
 # Voir le classement
 python run_benchmark.py --leaderboard
@@ -250,6 +293,7 @@ EweBench/
 ├── validate_tests.py      # Test suite validation
 ├── test_scoring.py        # Unit tests for the scoring engine
 ├── CHANGELOG.md           # Version history
+├── VERSIONS.md            # Version table and how to get each version
 ├── tests/                 # Test suites (150 tests)
 │   ├── linguistic_comprehension.json (19)
 │   ├── text_generation.json (16)

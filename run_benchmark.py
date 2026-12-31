@@ -4,12 +4,11 @@ Runner CLI pour ÈwéBench.
 
 Usage:
     python run_benchmark.py --endpoint URL --model MODEL_NAME [--api-key KEY] [--verbose]
-    python run_benchmark.py --preset deepseek [--verbose]
+    python run_benchmark.py --preset gemini [--verbose]
     python run_benchmark.py --preset local --endpoint http://localhost:8080/v1/chat/completions
     python run_benchmark.py --compare result1.json result2.json
 
 Presets disponibles:
-    deepseek    DeepSeek API (nécessite DEEPSEEK_API_KEY dans .env)
     gemini      Google Gemini (nécessite GEMINI_API_KEY dans .env)
     local       Modèle local (ollama, vllm, etc.)
     custom      API custom (nécessite --endpoint)
@@ -28,16 +27,6 @@ from ewe_bench import EweBench, RESULTS_DIR
 
 
 PRESETS = {
-    "deepseek": {
-        "endpoint": "https://api.deepseek.com/chat/completions",
-        "model": "deepseek-chat",
-        "api_key_env": "DEEPSEEK_API_KEY"
-    },
-    "deepseek-v4": {
-        "endpoint": "https://api.deepseek.com/chat/completions",
-        "model": "deepseek-ai/DeepSeek-V4-0324",
-        "api_key_env": "DEEPSEEK_API_KEY"
-    },
     "gemini": {
         "endpoint": "https://generativelanguage.googleapis.com/v1beta/chat/completions",
         "model": "gemini-2.0-flash",

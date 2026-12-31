@@ -1,6 +1,10 @@
 # Changelog
 
-## 2.0.0
+All published versions are listed here with their date, test count and git tag.
+See [VERSIONS.md](VERSIONS.md) for the test count per category and how to
+download a specific version.
+
+## 2.0.0   2026-12-31   tag `v2.0.0`
 
 ### Cap franchi
 - Suite portée de 107 à 150 tests, répartis sur les 10 catégories.
@@ -31,6 +35,13 @@
 - `leaderboard.json` corrigé : 150 tests, version 2.0.0, tests par catégorie,
   poids et axes de la version 2.
 - Option `--validate` dans `run_benchmark.py`.
+- `VERSIONS.md` : historique complet des versions et lien vers chaque tag.
 
-## 1.0.0
+### Tests par catégorie
+19 / 16 / 17 / 20 / 14 / 16 / 11 / 15 / 10 / 12 pour un total de 150.
+
+## 1.0.0   2026-06-24   tag `v1.0.0`
+
 - Première version : 10 catégories, 107 tests, scoring pondéré (ÈwéScore).
+- Tests par catégorie : 15 / 12 / 12 / 12 / 10 / 10 / 8 / 10 / 8 / 10.
+- Publication du dépôt GitHub et du dataset Hugging Face.
